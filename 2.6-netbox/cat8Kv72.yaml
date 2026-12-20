@@ -1,0 +1,22 @@
+# Intended state of cat8Kv72: what the network SHOULD look like (the source of truth's input).
+# Check the router first (show ip interface brief, show running-config | section ospf)
+# and change the addresses below if your lab uses others.
+device:
+  name: cat8Kv72
+  site: ccnp-lab
+  role: router
+  manufacturer: Cisco
+  device_type: C8000V
+  platform: ios-xe
+  mgmt_ip: 192.168.89.72/24
+interfaces:
+  - {name: GigabitEthernet1, type: virtual, ip: 192.168.89.72/24, description: management}
+  - {name: GigabitEthernet2, type: virtual, ip: 10.0.12.2/24, description: to cat8Kv71}
+  - {name: Loopback0, type: virtual, ip: 10.0.0.72/32, description: router-id}
+vlans:
+  - {vid: 777, name: STUDENTS-777}
+ospf:
+  process_id: 1
+  router_id: 10.0.0.72
+  area: "0"
+  interfaces: [GigabitEthernet2, Loopback0]

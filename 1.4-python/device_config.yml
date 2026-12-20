@@ -1,0 +1,28 @@
+# device_config.yml: WHAT we want on the devices. The scripts read this file; change data here, not code.
+routers:                         # the two IOS XE routers
+  cat8Kv71:                      # router name (any label you like)
+    host: 192.168.89.71          # its management IP: the scripts connect here
+    loopback: 140                # create interface Loopback140
+    loopback_ip: 10.140.71.1     # its IP (/32)
+    router_id: 10.71.72.71       # OSPF router-id (its Gi4 IP)
+  cat8Kv72:
+    host: 192.168.89.72
+    loopback: 140
+    loopback_ip: 10.140.72.1
+    router_id: 10.71.72.72
+
+ospf:                            # router ospf 104 on Gi4 (10.71.72.0/24), area 0; the loopback joins later with cost 10
+  process_id: 104
+  interface: "4"                 # GigabitEthernet4: the link between cat8Kv71 and cat8Kv72
+  area: 0
+  cost: 10
+
+acl:                             # ip access-list extended PY-AUTOCOR-IN (made in step 4.2)
+  name: PY-AUTOCOR-IN
+
+switches:                        # the Nexus switch
+  nx9K73:
+    host: 192.168.89.73
+    vlans:                       # VLANs to create
+      - {id: 110, name: PY_USERS}
+      - {id: 120, name: PY_VOICE}

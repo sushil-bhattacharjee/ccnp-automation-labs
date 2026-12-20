@@ -1,0 +1,20 @@
+# VLANs need a Catalyst switch (for example a Catalyst 9000v). The Catalyst 8000V
+# router has no VLAN database. To use this, add the switch to the provider's
+# devices list, then rename this file to switch_vlans.tf.
+#
+# resource "iosxe_vlan" "users" {
+#   device   = "cat9kv74"
+#   vlan_id  = 110
+#   name     = "AUTOCOR_USERS"
+#   shutdown = false
+# }
+#
+# Access port in that VLAN:
+#
+# resource "iosxe_interface_switchport" "gi1_0_5" {
+#   device            = "cat9kv74"
+#   type              = "GigabitEthernet"
+#   name              = "1/0/5"
+#   mode_access       = true
+#   access_vlan       = "110"
+# }

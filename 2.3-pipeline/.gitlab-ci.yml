@@ -1,0 +1,46 @@
+# 2.3: build -> prevalidation -> deploy -> post-validation, for OSPF 104 on Gi4 of cat8Kv71 and cat8Kv72.
+# Set in Settings > CI/CD > Variables: DEVICE_USERNAME, DEVICE_PASSWORD (masked), and CAT8KV71, CAT8KV72.
+
+stages:                        # the order the stages run in
+  - build
+  - prevalidation
+  - deploy
+  - postvalidation
+
+default:
+  image: python:3.12-slim      # every job starts from this clean container
+  tags: [lab]                  # run on a runner that can reach the routers (the lab workstation)
+  before_script:               # each job is a NEW container: install the packages in every job
+    - pip install --quiet -r requirements.txt
+
+build:
+  stage: build
+  script:
+    - python -m py_compile routers.py prevalidate.py deploy.py postvalidate.py   # syntax check
+    - pytest -v tests/                                                         # unit tests
+
+prevalidation:
+  stage: prevalidation
+  script:
+    - python prevalidate.py
+  artifacts:                   # keep the report, downloadable from the job page
+    paths: [reports/prevalidation.md]
+    when: always
+
+deploy:
+  stage: deploy
+  script:
+    - python deploy.py
+  artifacts:
+    paths: [logs/]             # session_cat8Kv71.log, session_cat8Kv72.log
+    when: always
+  when: manual                 # a person presses "play": the change gate
+
+postvalidation:
+  stage: postvalidation
+  needs: [deploy]              # start straight after deploy
+  script:
+    - python postvalidate.py
+  artifacts:
+    paths: [reports/postvalidation.md]
+    when: always

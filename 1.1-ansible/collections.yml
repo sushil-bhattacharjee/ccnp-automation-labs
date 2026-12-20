@@ -1,0 +1,8 @@
+---
+collections:
+  - name: cisco.ios
+    version: ">=11.5.1"
+  - name: cisco.nxos
+    version: ">=11.2.0"
+  - name: ansible.netcommon
+  - name: ansible.utils

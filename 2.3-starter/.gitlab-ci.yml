@@ -1,0 +1,63 @@
+# 2.3 starter: Loopback131 on cat8Kv71 and cat8Kv72, in five stages.
+# Each stage runs only if the one before it passed:
+#   prevalidation passed  -> deploy runs
+#   deploy passed         -> postvalidation runs
+#   postvalidation passed -> rollback is offered (manual: a person presses play)
+
+stages:
+  - build
+  - prevalidation
+  - deploy
+  - postvalidation
+  - rollback
+
+default:
+  image: python:3.12-slim
+  tags: [lab]                                  # the lab runner: it can reach the router
+  before_script:
+    - pip install --quiet -r requirements.txt
+
+build:
+  stage: build
+  script:
+    - python -m py_compile prevalidation.py deployment.py postvalidation.py rollback131.py
+
+prevalidation:
+  stage: prevalidation
+  script:
+    - python prevalidation.py                  # passes if Loopback131 is NOT there
+  artifacts:                                   # keep the report (download it from the job page)
+    paths:
+      - reports/prevalidation.txt
+    when: always                               # also when the job fails
+
+deploy:
+  stage: deploy
+  needs: [prevalidation]                       # runs only if prevalidation passed
+  script:
+    - python deployment.py                    # the PATCH
+  artifacts:
+    paths:
+      - reports/deploy.txt
+    when: always
+
+postvalidation:
+  stage: postvalidation
+  needs: [deploy]                              # runs only if deploy passed
+  script:
+    - python postvalidation.py                 # passes if Loopback131 IS there
+  artifacts:
+    paths:
+      - reports/postvalidation.txt
+    when: always
+
+rollback:
+  stage: rollback
+  needs: [postvalidation]                      # offered only if postvalidation passed
+  script:
+    - python rollback131.py                    # the DELETE, then a GET to confirm it is gone
+  artifacts:
+    paths:
+      - reports/rollback.txt
+    when: always
+  when: manual                                 # waits for a person to press play

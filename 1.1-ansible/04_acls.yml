@@ -1,0 +1,65 @@
+---
+- name: 1.1 ACLs - extended ACL applied to Loopback110
+  hosts: iosxe
+  gather_facts: false
+  vars:
+    lab_state: merged
+  tasks:
+    - name: Extended ACL AUTOCOR-IN
+      cisco.ios.ios_acls:
+        config:
+          - afi: ipv4
+            acls:
+              - name: AUTOCOR-IN
+                acl_type: extended
+                aces:
+                  - sequence: 10
+                    remarks:
+                      - Allow SSH from the lab management subnet
+                  - sequence: 20
+                    grant: permit
+                    protocol: tcp
+                    source:
+                      address: 192.168.89.0
+                      wildcard_bits: 0.0.0.255
+                    destination:
+                      any: true
+                      port_protocol:
+                        eq: "22"
+                  - sequence: 30
+                    grant: permit
+                    protocol: icmp
+                    source:
+                      any: true
+                    destination:
+                      any: true
+                  - sequence: 40
+                    grant: deny
+                    protocol: ip
+                    source:
+                      any: true
+                    destination:
+                      any: true
+                    log:
+                      set: true
+        state: "{{ lab_state }}"
+      register: acl
+
+    - name: Apply AUTOCOR-IN inbound on Loopback110
+      cisco.ios.ios_acl_interfaces:
+        config:
+          - name: Loopback110
+            access_groups:
+              - afi: ipv4
+                acls:
+                  - name: AUTOCOR-IN
+                    direction: in
+        state: "{{ lab_state }}"
+      register: aclif
+
+    - name: Show commands
+      ansible.builtin.debug:
+        var: item
+      loop:
+        - "{{ acl.commands | default(acl.rendered | default([])) }}"
+        - "{{ aclif.commands | default(aclif.rendered | default([])) }}"

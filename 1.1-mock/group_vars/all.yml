@@ -1,0 +1,4 @@
+# Credentials come from environment variables, never from files in Git
+ansible_user: "{{ lookup('ansible.builtin.env', 'DEVICE_USERNAME') }}"
+ansible_password: "{{ lookup('ansible.builtin.env', 'DEVICE_PASSWORD') }}"
+ansible_connection: ansible.netcommon.network_cli

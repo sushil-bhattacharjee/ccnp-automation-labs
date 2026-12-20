@@ -1,0 +1,42 @@
+---
+# Compare 'replaced' and 'overridden' on the SAME data.
+# Always run this with --check first:  ansible-playbook 07_acl_states.yml --check -e acl_state=overridden
+- name: 1.1 ACL states - replaced vs overridden
+  hosts: cat8Kv71
+  gather_facts: false
+  vars:
+    acl_state: replaced
+  tasks:
+    - name: AUTOCOR-IN with only two entries
+      cisco.ios.ios_acls:
+        config:
+          - afi: ipv4
+            acls:
+              - name: AUTOCOR-IN
+                acl_type: extended
+                aces:
+                  - sequence: 20
+                    grant: permit
+                    protocol: tcp
+                    source:
+                      address: 192.168.89.0
+                      wildcard_bits: 0.0.0.255
+                    destination:
+                      any: true
+                      port_protocol:
+                        eq: "22"
+                  - sequence: 40
+                    grant: deny
+                    protocol: ip
+                    source:
+                      any: true
+                    destination:
+                      any: true
+                    log:
+                      set: true
+        state: "{{ acl_state }}"
+      register: result
+
+    - name: Commands for this state
+      ansible.builtin.debug:
+        var: result.commands | default(result.rendered)

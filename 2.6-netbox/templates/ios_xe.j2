@@ -1,0 +1,10 @@
+{# the intended IOS XE configuration of one device, from NetBox data #}
+{% for i in interfaces %}
+interface {{ i.name }}
+ ip address {{ i.ip }} {{ i.mask }}
+{% endfor %}
+router ospf {{ ospf.process_id }}
+ router-id {{ ospf.router_id }}
+{% for n in ospf.networks %}
+ network {{ n.ip }} 0.0.0.0 area {{ ospf.area }}
+{% endfor %}

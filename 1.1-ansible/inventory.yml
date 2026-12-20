@@ -1,0 +1,16 @@
+all:
+  children:
+    iosxe:
+      hosts:
+        cat8Kv71:
+          ansible_host: 192.168.89.71
+          loopback_ip: 10.110.71.1
+          router_id: 10.110.71.1
+        cat8Kv72:
+          ansible_host: 192.168.89.72
+          loopback_ip: 10.110.72.1
+          router_id: 10.110.72.1
+    nxos:
+      hosts:
+        nx9K73:
+          ansible_host: 192.168.89.73

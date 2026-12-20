@@ -1,0 +1,14 @@
+{
+  "interfaces": {
+    "GigabitEthernet4": {
+      "neighbors": {
+        "10.71.72.72": {
+          "address": "10.71.72.72",
+          "dead_time": "00:00:36",
+          "priority": 1,
+          "state": "FULL/BDR"
+        }
+      }
+    }
+  }
+}

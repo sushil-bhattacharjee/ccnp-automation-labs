@@ -1,0 +1,25 @@
+---
+- name: 1.1 OSPF - process 10 advertising Loopback110
+  hosts: iosxe
+  gather_facts: false
+  vars:
+    lab_state: merged
+  tasks:
+    - name: OSPF process 10 with router ID and a network statement
+      cisco.ios.ios_ospfv2:
+        config:
+          processes:
+            - process_id: 10
+              router_id: "{{ router_id }}"
+              log_adjacency_changes:
+                set: true
+              network:
+                - address: "{{ loopback_ip }}"
+                  wildcard_bits: 0.0.0.0
+                  area: "0"
+        state: "{{ lab_state }}"
+      register: ospf
+
+    - name: Show commands
+      ansible.builtin.debug:
+        var: ospf.commands | default(ospf.rendered)

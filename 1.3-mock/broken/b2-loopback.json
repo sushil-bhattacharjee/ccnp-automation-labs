@@ -1,0 +1,14 @@
+{
+  "Cisco-IOS-XE-native:Loopback": [
+    {
+      "name": 133,
+      "ip": {
+        "address": {
+          "primary": {
+            "address": "10.133.72.1/32"
+          }
+        }
+      }
+    }
+  ]
+}

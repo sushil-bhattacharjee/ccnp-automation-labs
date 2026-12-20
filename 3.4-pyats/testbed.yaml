@@ -1,0 +1,21 @@
+testbed:
+  name: autocor-lab
+  credentials:
+    default:
+      username: "%ENV{DEVICE_USERNAME}"
+      password: "%ENV{DEVICE_PASSWORD}"
+devices:
+  cat8Kv71:
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.168.89.71
+  cat8Kv72:
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.168.89.72

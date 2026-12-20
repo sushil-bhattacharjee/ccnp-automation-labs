@@ -1,0 +1,37 @@
+# AUTOCOR inventory API: two services, one network, two named volumes, one bind mount
+name: autocor                           # the project name: prefixes the network and volume names
+services:
+  api:                                  # service 1: our small Python app
+    build: ./api                        # build the image from api/Dockerfile
+    container_name: autocor-api         # a fixed container name (otherwise <project>-api-1)
+    ports:
+      - "8000:8000"                     # host port 8000 -> container port 8000
+    environment:
+      - CACHE_HOST=cache                # reach the other service by its service name
+      - LOG_LEVEL=${LOG_LEVEL:-info}    # from your shell, or "info" if not set
+    volumes:
+      - ./inventory:/app/inventory:ro   # bind mount: a folder of the host, read-only
+      - api-logs:/app/logs              # named volume: kept when the container is removed
+    networks:
+      - backend                         # join the network "backend"
+    links:
+      - "cache:redis"                   # old style: "redis" is a second name for cache
+    depends_on:
+      - cache                           # start cache first
+    restart: unless-stopped             # start again after a crash or a reboot
+
+  cache:                                # service 2: a ready-made image from Docker Hub
+    image: redis:7-alpine               # no build: pull this image
+    volumes:
+      - cache-data:/data                # redis keeps its data here
+    networks:
+      - backend                         # same network as api: they can talk
+    # no "ports": nothing outside Docker can reach the cache
+
+networks:
+  backend:                              # a private network for these two services
+    driver: bridge                      # the default type on one host
+
+volumes:
+  api-logs:                             # created by Docker, lives in /var/lib/docker/volumes
+  cache-data:

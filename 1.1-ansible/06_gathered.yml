@@ -1,0 +1,21 @@
+---
+- name: 1.1 read the device back as structured data (state gathered)
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Gather OSPF as data
+      cisco.ios.ios_ospfv2:
+        state: gathered
+      register: ospf
+
+    - name: Gather ACLs as data
+      cisco.ios.ios_acls:
+        state: gathered
+      register: acls
+
+    - name: Save both to reports/<host>-gathered.yml
+      ansible.builtin.copy:
+        content: "{{ {'ospfv2': ospf.gathered, 'acls': acls.gathered} | to_nice_yaml }}"
+        dest: "reports/{{ inventory_hostname }}-gathered.yml"
+        mode: "0644"
+      delegate_to: localhost

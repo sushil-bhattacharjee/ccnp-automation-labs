@@ -1,0 +1,28 @@
+---
+- name: 1.1 asset management - collect hardware and software facts
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Gather hardware facts and the interface resource
+      cisco.ios.ios_facts:
+        gather_subset:
+          - hardware
+        gather_network_resources:
+          - interfaces
+
+    - name: Show the key asset fields
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} model={{ ansible_net_model }}
+          serial={{ ansible_net_serialnum }} version={{ ansible_net_version }}
+          image={{ ansible_net_image }}
+
+- name: Write one inventory report for all devices
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Render the CSV report from the facts of every IOS XE host
+      ansible.builtin.template:
+        src: templates/assets.csv.j2
+        dest: reports/assets.csv
+        mode: "0644"

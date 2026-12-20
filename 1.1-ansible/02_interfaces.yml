@@ -1,0 +1,31 @@
+---
+- name: 1.1 interface settings - Loopback110 on every IOS XE router
+  hosts: iosxe
+  gather_facts: false
+  vars:
+    lab_state: merged          # override with -e lab_state=rendered to see commands only
+  tasks:
+    - name: Interface description and admin state
+      cisco.ios.ios_interfaces:
+        config:
+          - name: Loopback110
+            description: AUTOCOR-1.1 managed by Ansible
+            enabled: true
+        state: "{{ lab_state }}"
+      register: intf
+
+    - name: IPv4 address on the loopback
+      cisco.ios.ios_l3_interfaces:
+        config:
+          - name: Loopback110
+            ipv4:
+              - address: "{{ loopback_ip }}/32"
+        state: "{{ lab_state }}"
+      register: l3
+
+    - name: Commands Ansible sent (or would send)
+      ansible.builtin.debug:
+        var: item
+      loop:
+        - "{{ intf.commands | default(intf.rendered | default([])) }}"
+        - "{{ l3.commands | default(l3.rendered | default([])) }}"

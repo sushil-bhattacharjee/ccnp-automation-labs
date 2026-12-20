@@ -1,0 +1,43 @@
+{
+  "Cisco-IOS-XE-acl:extended": [
+    {
+      "name": "RC-AUTOCOR-IN",
+      "access-list-seq-rule": [
+        {
+          "sequence": "10",
+          "remark": "Allow SSH from the lab management subnet"
+        },
+        {
+          "sequence": "20",
+          "ace-rule": {
+            "action": "permit",
+            "protocol": "tcp",
+            "ipv4-address": "192.168.89.0",
+            "mask": "0.0.0.255",
+            "dst-any": [null],
+            "dst-eq": 22
+          }
+        },
+        {
+          "sequence": "30",
+          "ace-rule": {
+            "action": "permit",
+            "protocol": "icmp",
+            "any": [null],
+            "dst-any": [null]
+          }
+        },
+        {
+          "sequence": "40",
+          "ace-rule": {
+            "action": "deny",
+            "protocol": "ip",
+            "any": [null],
+            "dst-any": [null],
+            "log": [null]
+          }
+        }
+      ]
+    }
+  ]
+}

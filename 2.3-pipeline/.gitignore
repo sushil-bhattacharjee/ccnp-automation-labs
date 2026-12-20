@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Pipeline output (kept as job artifacts in GitLab, not in the repo)
+reports/
+
+# Secrets: device credentials belong in GitLab CI/CD variables
+.env
+*.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

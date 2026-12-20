@@ -1,0 +1,8 @@
+{
+  "Cisco-IOS-XE-native:Loopback": [
+    {
+      "name": 130,
+      "description": "AUTOCOR-1.3 changed with PATCH"
+    }
+  ]
+}

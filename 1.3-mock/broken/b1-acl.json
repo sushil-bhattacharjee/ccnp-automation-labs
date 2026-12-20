@@ -1,0 +1,17 @@
+{
+  "Cisco-IOS-XE-acl:extended": [
+    {
+      "name": "RC-MOCK-BROKEN",
+      "access-list-seq-rule": {
+        "sequence": "10",
+        "ace-rule": {
+          "action": "permit",
+          "protocol": "tcp",
+          "any": true,
+          "dst-any": [null],
+          "dst-eq": 22
+        }
+      }
+    }
+  ]
+}

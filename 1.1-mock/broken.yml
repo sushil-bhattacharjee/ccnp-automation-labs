@@ -1,0 +1,22 @@
+---
+- name: Broken playbook for mock task 5 - find and fix the errors
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: ACL for the mock
+      cisco.ios.ios_acl:
+        config:
+          - afi: ipv4
+            acls:
+              - acl_name: MOCK-BROKEN
+                aces:
+                  - sequence: 10
+                    grant: allow
+                    protocol: tcp
+                    source:
+                      any: true
+                    destination:
+                      any: true
+                      port_protocol:
+                        eq: "22"
+        state: merge

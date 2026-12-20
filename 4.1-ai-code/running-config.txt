@@ -1,0 +1,12 @@
+hostname cat8Kv71
+enable secret 9 $9$mXq2lT0fXbZ4nE$Vw3uV0nRkYc2h8Jr9pDs6Lq1aZ5tGy7eQwXo4mBiN2c
+username netops privilege 15 secret 9 $9$Hq3pL8sKd1Zx2$Tr7yWq0eLp3oN6mV2bX9cZ1aS4dF5gH8jK0lP7oI6uY
+snmp-server community AutoC0r-RO RO
+tacacs server ISE1
+ address ipv4 10.10.10.5
+ key 7 0822455D0A16544541
+interface GigabitEthernet4
+ description to cat8Kv72 Gi4 (customer ACME-SYD)
+ ip address 10.71.72.71 255.255.255.0
+router ospf 104
+ router-id 10.71.72.71

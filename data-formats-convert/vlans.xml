@@ -1,0 +1,10 @@
+<vlans>
+  <vlan>
+    <id>110</id>
+    <name>USERS</name>
+  </vlan>
+  <vlan>
+    <id>120</id>
+    <name>VOICE</name>
+  </vlan>
+</vlans>

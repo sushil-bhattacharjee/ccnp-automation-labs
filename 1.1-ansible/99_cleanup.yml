@@ -1,0 +1,41 @@
+---
+- name: Remove everything the 1.1 lab created on IOS XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Detach the ACL from Loopback110
+      cisco.ios.ios_acl_interfaces:
+        config:
+          - name: Loopback110
+        state: deleted
+
+    - name: Delete ACL AUTOCOR-IN
+      cisco.ios.ios_acls:
+        config:
+          - afi: ipv4
+            acls:
+              - name: AUTOCOR-IN
+        state: deleted
+
+    - name: Delete OSPF process 10 only (baseline OSPF 1 is untouched)
+      cisco.ios.ios_ospfv2:
+        config:
+          processes:
+            - process_id: 10
+        state: deleted
+
+    - name: Remove the Loopback110 interface
+      cisco.ios.ios_config:
+        lines:
+          - no interface Loopback110
+
+- name: Remove the lab VLANs from the Nexus
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Delete VLAN 110 and 120 only
+      cisco.nxos.nxos_vlans:
+        config:
+          - vlan_id: 110
+          - vlan_id: 120
+        state: deleted

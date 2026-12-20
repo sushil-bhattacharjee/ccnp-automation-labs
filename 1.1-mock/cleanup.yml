@@ -1,0 +1,40 @@
+---
+- name: Remove everything the mock created on IOS XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Detach ACLs from Loopback111
+      cisco.ios.ios_acl_interfaces:
+        config:
+          - name: Loopback111
+        state: deleted
+    - name: Delete MOCK-MGMT and MOCK-BROKEN
+      cisco.ios.ios_acls:
+        config:
+          - afi: ipv4
+            acls:
+              - name: MOCK-MGMT
+              - name: MOCK-BROKEN
+        state: deleted
+    - name: Delete OSPF process 10
+      cisco.ios.ios_ospfv2:
+        config:
+          processes:
+            - process_id: 10
+        state: deleted
+    - name: Remove Loopback111
+      cisco.ios.ios_config:
+        lines:
+          - no interface Loopback111
+
+- name: Remove the mock VLANs from the Nexus
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Delete VLAN 130-132
+      cisco.nxos.nxos_vlans:
+        config:
+          - vlan_id: 130
+          - vlan_id: 131
+          - vlan_id: 132
+        state: deleted

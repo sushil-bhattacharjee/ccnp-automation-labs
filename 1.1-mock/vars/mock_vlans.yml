@@ -1,0 +1,7 @@
+mock_vlans:
+  - id: 130
+    name: MOCK_DATA
+  - id: 131
+    name: MOCK_CAMERAS
+  - id: 132
+    name: MOCK_GUEST

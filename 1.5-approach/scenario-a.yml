@@ -1,0 +1,23 @@
+scenario: >
+  A: 400 branch routers must get the same, slowly-changing baseline (NTP, SNMP, ACLs).
+  Two engineers know Ansible; nobody writes Python. Changes go through a weekly CAB.
+
+weights:            # 1 = nice to have ... 5 = critical
+  team_skills: 5
+  scale: 4
+  drift_detection: 3
+  time_to_value: 4
+  maintainability: 4
+  auditability: 4
+
+must_have: [team_skills]
+
+options:
+  Ansible (IaC, playbooks in Git):
+    {team_skills: 5, scale: 4, drift_detection: 3, time_to_value: 4, maintainability: 4, auditability: 4}
+  Terraform (IaC with state):
+    {team_skills: 2, scale: 4, drift_detection: 5, time_to_value: 3, maintainability: 4, auditability: 4}
+  Controller templates (low/no-code):
+    {team_skills: 4, scale: 4, drift_detection: 3, time_to_value: 5, maintainability: 3, auditability: 3}
+  Custom Python app:
+    {team_skills: 1, scale: 5, drift_detection: 3, time_to_value: 1, maintainability: 2, auditability: 3}

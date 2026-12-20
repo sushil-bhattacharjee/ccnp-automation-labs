@@ -1,0 +1,22 @@
+scenario: >
+  Describe the scenario here: devices, team, change process.
+
+weights:            # 1 = nice to have ... 5 = critical
+  team_skills: 3
+  scale: 3
+  drift_detection: 3
+  time_to_value: 3
+  maintainability: 3
+  auditability: 3
+
+must_have: []       # criteria an option may not score 1 on, e.g. [team_skills]
+
+options:            # score every option 1-5 on every criterion above
+  Ansible (IaC, playbooks in Git):
+    {team_skills: 3, scale: 3, drift_detection: 3, time_to_value: 3, maintainability: 3, auditability: 3}
+  Terraform (IaC with state):
+    {team_skills: 3, scale: 3, drift_detection: 3, time_to_value: 3, maintainability: 3, auditability: 3}
+  Controller templates (low/no-code):
+    {team_skills: 3, scale: 3, drift_detection: 3, time_to_value: 3, maintainability: 3, auditability: 3}
+  Custom Python app:
+    {team_skills: 3, scale: 3, drift_detection: 3, time_to_value: 3, maintainability: 3, auditability: 3}

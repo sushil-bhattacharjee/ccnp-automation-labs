@@ -1,0 +1,5 @@
+hostname,mgmt_ip,model,serial,version,image,interfaces
+{% for h in groups['iosxe'] %}
+{% set f = hostvars[h] %}
+{{ h }},{{ f.ansible_host }},{{ f.ansible_net_model | default('n/a') }},{{ f.ansible_net_serialnum | default('n/a') }},{{ f.ansible_net_version | default('n/a') }},{{ f.ansible_net_image | default('n/a') }},{{ f.ansible_network_resources.interfaces | default([]) | length }}
+{% endfor %}

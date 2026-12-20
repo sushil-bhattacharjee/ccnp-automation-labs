@@ -1,0 +1,21 @@
+---
+- name: 1.1 VLANs - VLAN 110 and 120 on the Nexus switch
+  hosts: nxos
+  gather_facts: false
+  vars:
+    lab_state: merged
+    lab_vlans:
+      - vlan_id: 110
+        name: AUTOCOR_USERS
+      - vlan_id: 120
+        name: AUTOCOR_VOICE
+  tasks:
+    - name: Ensure the lab VLANs exist with the right names
+      cisco.nxos.nxos_vlans:
+        config: "{{ lab_vlans }}"
+        state: "{{ lab_state }}"
+      register: vlans
+
+    - name: Show commands
+      ansible.builtin.debug:
+        var: vlans.commands | default(vlans.rendered)

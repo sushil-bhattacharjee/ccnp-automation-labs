@@ -1,0 +1,15 @@
+{
+  "Cisco-IOS-XE-ospf:process-id": [
+    {
+      "id": 10,
+      "router-id": "10.130.71.1",
+      "network": [
+        {
+          "ip": "10.130.71.1",
+          "wildcard": "0.0.0.0",
+          "area": 0
+        }
+      ]
+    }
+  ]
+}
