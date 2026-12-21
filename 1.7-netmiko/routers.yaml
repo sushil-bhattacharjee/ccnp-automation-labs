@@ -1,0 +1,17 @@
+# One block per router; the keys match the blanks in vrf_ospf.j2
+routers:
+  - mgmt_ip: 192.168.89.71
+    peer: cat8Kv72
+    peer_gi: 72 gi4
+    gi4_ip: 10.71.72.71
+    lb_ip: 10.104.71.1
+    router_id: 10.151.71.1
+    ospf_id: 151
+
+  - mgmt_ip: 192.168.89.72
+    peer: cat8Kv71
+    peer_gi: 71 gi4
+    gi4_ip: 10.71.72.72
+    lb_ip: 10.104.72.1
+    router_id: 10.151.71.2
+    ospf_id: 151

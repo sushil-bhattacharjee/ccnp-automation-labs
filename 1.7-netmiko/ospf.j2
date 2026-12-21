@@ -1,6 +1,0 @@
-router ospf 150
- router-id {{ router_id }}
- network {{ router_id }} 0.0.0.0 area 0
-interface GigabitEthernet5
- ip ospf 150 area 0
- ip ospf network point-to-point

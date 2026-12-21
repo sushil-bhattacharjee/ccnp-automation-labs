@@ -1,0 +1,20 @@
+vrf definition Devnet_VRF10
+ rd 53:10
+ address-family ipv4
+ exit-address-family
+!
+router ospf {{ ospf_id }} vrf Devnet_VRF10
+ router-id {{ router_id }}
+!
+interface Loopback104
+ vrf forwarding Devnet_VRF10
+ ip address {{ lb_ip }} 255.255.255.255
+ ip ospf {{ ospf_id }} area 0
+!
+interface GigabitEthernet4
+ description link to {{ peer }} Connect to {{ peer_gi }}
+ vrf forwarding Devnet_VRF10
+ ip address {{ gi4_ip }} 255.255.255.0
+ ip ospf {{ ospf_id }} area 0
+ ip ospf network point-to-point
+ no shutdown
