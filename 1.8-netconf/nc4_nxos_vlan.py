@@ -10,11 +10,13 @@ device = manager.connect(
     username=os.environ["DEVICE_USERNAME"],
     password=os.environ["DEVICE_PASSWORD"],
     hostkey_verify=False,
+    allow_agent=False,
+    look_for_keys=False,
 )
 
 # 2. Show: ask for VLAN 150 only (a subtree filter)
 show = """
-<filter>
+<filter type="subtree">
   <System xmlns="http://cisco.com/ns/yang/cisco-nx-os-device">
     <bd-items>
       <bd-items>
@@ -30,6 +32,7 @@ output = device.get_config(source="running", filter=show)
 print(output)
 
 # 3. Config: the same settings as XML (merged into the running config)
+#    A VLAN name has no spaces: use PY_WEB, not "PY WEB" (the switch answers "invalid vlan name")
 config = """
 <config>
   <System xmlns="http://cisco.com/ns/yang/cisco-nx-os-device">

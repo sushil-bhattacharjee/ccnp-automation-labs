@@ -10,12 +10,14 @@ device = manager.connect(
     username=os.environ["DEVICE_USERNAME"],
     password=os.environ["DEVICE_PASSWORD"],
     hostkey_verify=False,
+    allow_agent=False,
+    look_for_keys=False,
     device_params={"name": "iosxe"},
 )
 
 # 2. Show: ask for router ospf 150 only (a subtree filter)
 show = """
-<filter>
+<filter type="subtree">
   <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
     <router>
       <router-ospf xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ospf">
