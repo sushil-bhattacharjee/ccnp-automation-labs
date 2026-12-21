@@ -1,0 +1,10 @@
+interface GigabitEthernet4
+ description link to {{ peer }}
+ ip address {{ ip }} 255.255.255.0
+ no shutdown
+interface Loopback150
+ ip address {{ loopback }} 255.255.255.255
+router ospf 150
+ router-id {{ loopback }}
+ network 10.71.72.0 0.0.0.255 area 0
+ network {{ loopback }} 0.0.0.0 area 0
