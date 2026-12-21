@@ -9,8 +9,12 @@ router = ConnectHandler(
     username=os.environ["DEVICE_USERNAME"],
     password=os.environ["DEVICE_PASSWORD"],
 )
-print(router.send_config_set(["no router ospf 150", "no interface Loopback150"]))
-print(router.save_config())
+output = router.send_config_set(["no router ospf 150", "no interface Loopback150"])
+print(output)
+
+output = router.save_config()
+print(output)
+
 router.disconnect()
 
 # 2. nx9K73: VLAN 150
@@ -20,6 +24,10 @@ switch = ConnectHandler(
     username=os.environ["DEVICE_USERNAME"],
     password=os.environ["DEVICE_PASSWORD"],
 )
-print(switch.send_config_set(["no vlan 150"]))
-print(switch.save_config())
+output = switch.send_config_set(["no vlan 150"])
+print(output)
+
+output = switch.save_config()
+print(output)
+
 switch.disconnect()

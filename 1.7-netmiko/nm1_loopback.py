@@ -11,7 +11,8 @@ device = ConnectHandler(
 )
 
 # 2. Show: what is there now
-print(device.send_command("show ip interface brief"))
+output = device.send_command("show ip interface brief")
+print(output)
 
 # 3. Config: the same lines you would type after "configure terminal"
 commands = [
@@ -19,13 +20,16 @@ commands = [
     "description made by Netmiko",
     "ip address 10.150.71.1 255.255.255.255",
 ]
-print(device.send_config_set(commands))
+output = device.send_config_set(commands)
+print(output)
 
 # 4. Show again: check the change
-print(device.send_command("show running-config interface Loopback150"))
+output = device.send_command("show running-config interface Loopback150")
+print(output)
 
 # 5. Save: running-config to startup-config
-print(device.save_config())
+output = device.save_config()
+print(output)
 
 # 6. Log out
 device.disconnect()

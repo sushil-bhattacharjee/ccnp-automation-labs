@@ -26,7 +26,8 @@ show = """
   </System>
 </filter>
 """
-print(device.get_config(source="running", filter=show))
+output = device.get_config(source="running", filter=show)
+print(output)
 
 # 3. Config: the same settings as XML (merged into the running config)
 config = """
@@ -47,7 +48,8 @@ reply = device.edit_config(target="running", config=config)
 print("config ok:", reply.ok)
 
 # 4. Show again: check the change
-print(device.get_config(source="running", filter=show))
+output = device.get_config(source="running", filter=show)
+print(output)
 
 # 5. Save: copy running-config startup-config (an NX-OS RPC)
 save = """
@@ -55,7 +57,8 @@ save = """
   <startup-config/>
 </copy_running_config_src>
 """
-print(device.dispatch(to_ele(save)))
+output = device.dispatch(to_ele(save))
+print(output)
 
 # 6. Close the session
 device.close_session()
