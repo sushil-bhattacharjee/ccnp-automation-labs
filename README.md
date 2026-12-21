@@ -27,6 +27,8 @@ Copying a lab to your home folder keeps your own changes apart: a later `git pul
 | [`1.4-python/`](1.4-python/) | [1.4 Python: Guided Lab](https://ccnp-automation.hitech007.ai/ch1/1.4-python/lab) |
 | [`1.5-approach/`](1.5-approach/) | [1.5 Choosing an approach: Decision Lab](https://ccnp-automation.hitech007.ai/ch1/1.5-approach/lab) |
 | [`1.6-rest-api/`](1.6-rest-api/) | [1.6 Consuming REST APIs: authentication, pagination, rate limits, errors](https://ccnp-automation.hitech007.ai/ch1/1.6-rest-api/rest-api) |
+| [`1.7-netmiko/`](1.7-netmiko/) | [1.7 CLI with Netmiko: show, config, save](https://ccnp-automation.hitech007.ai/ch1/1.7-netmiko/netmiko) |
+| [`1.8-netconf/`](1.8-netconf/) | [1.8 NETCONF with ncclient: show, config, save](https://ccnp-automation.hitech007.ai/ch1/1.8-netconf/netconf) |
 | [`2.3-pipeline/`](2.3-pipeline/) | [2.3 A GitLab CI/CD pipeline to deploy OSPF](https://ccnp-automation.hitech007.ai/ch2/2.3-gitlab-ci/pipeline) |
 | [`2.3-starter/`](2.3-starter/) | [2.3 A GitLab CI/CD pipeline to deploy OSPF](https://ccnp-automation.hitech007.ai/ch2/2.3-gitlab-ci/pipeline) |
 | [`2.4-cml/`](2.4-cml/) | [2.4 Test with a CML simulation: the CML REST API](https://ccnp-automation.hitech007.ai/ch2/2.4-cml/cml-api) |

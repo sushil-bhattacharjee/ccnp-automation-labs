@@ -1,4 +1,4 @@
-# Netmiko: remove what nm1 to nm4 made, then save
+# Netmiko: remove what nm1 to nm4 (and nc1 to nc4) made, then save
 import os
 from netmiko import ConnectHandler
 
